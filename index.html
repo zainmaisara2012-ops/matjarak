@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>متجرك ✨</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+input{user-select:text;-webkit-user-select:text}
+body{margin:0;background:#f6f5ff;color:#111;padding-bottom:40px}
+.hero{background:linear-gradient(135deg,#6a00ff 0%,#ff2e9a 55%,#ff7a00 100%);color:#fff;padding:32px 18px 48px;text-align:center;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero h1{margin:0;font-size:34px}.hero p{opacity:.95;margin:8px 0 0}
+.steps{display:flex;gap:6px;margin:-22px 14px 14px;position:relative;z-index:2}
+.step{flex:1;background:#fff;padding:10px 4px;border-radius:14px;text-align:center;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.08);color:#999}
+.step.active{background:#111;color:#fff}
+.step.done{background:#e9ffe9;color:#0a7a45}
+.card{background:#fff;margin:0 14px 14px;padding:22px;border-radius:24px;box-shadow:0 12px 35px rgba(106,0,255,.12)}
+label{font-size:13px;font-weight:800;color:#444}
+input{width:100%;padding:14px;margin:6px 0 13px;border:1.5px solid #eee;border-radius:14px;font-size:15px;outline:none;background:#fafaff}
+input:focus{border-color:#6a00ff;background:#fff;box-shadow:0 0 0 3px #f0e6ff}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(135deg,#6a00ff,#ff2e9a);color:#fff;box-shadow:0 10px 22px rgba(255,46,154,.35)}
+.btn-dark{background:#111;color:#fff}
+.btn-gray{background:#eee;color:#111}
+.btn-green{background:#25D366;color:#fff;box-shadow:0 10px 22px rgba(37,211,102,.35)}
+.prodCard{background:linear-gradient(135deg,#fff,#fdf6ff);border:1px solid #f0e6ff;padding:13px;border-radius:16px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.prodCard b{color:#6a00ff}
+.prodCard button{background:#ffe8e8;color:#c00;border:none;padding:5px 9px;border-radius:8px;cursor:pointer;font-weight:800}
+.colors{display:flex;gap:9px;margin:8px 0 14px;flex-wrap:wrap}
+.colorOpt{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.colorOpt.sel{border-color:#111;transform:scale(1.18)}
+.storeHead{padding:38px 18px 28px;color:#fff;text-align:center;border-radius:0 0 32px 32px}
+.storeHead h2{margin:0;font-size:31px}
+.prodBig{background:#fff;border-radius:18px;padding:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.price{background:#e9ffe9;color:#0a7a45;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:800;white-space:nowrap}
+.hidden{display:none}
+.err{background:#ffe8e8;color:#c00;padding:11px;border-radius:12px;text-align:center;margin-top:10px;display:none;font-size:14px}
+.ok{background:#e9ffe9;color:#0a7a45;padding:11px;border-radius:12px;text-align:center;margin-top:10px;display:none;font-size:14px}
+.linkBox{background:#f5f0ff;padding:14px;border-radius:14px;text-align:center;font-size:14px;word-break:break-all;margin:14px 0;line-height:1.8;user-select:text;-webkit-user-select:text;border:1.5px dashed #d0bfff}
+.successIcon{font-size:70px;text-align:center;margin:10px 0}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<!-- ===== صفحة 1: انشاء الموقع ===== -->
+<div id="page1">
+  <div class="hero"><h1>متجرك ✨</h1><p>اعمل موقعك الالكتروني مجاناً</p></div>
+  <div class="steps">
+    <div class="step active">1 - موقعك</div>
+    <div class="step">2 - منتجاتك</div>
+    <div class="step">3 - تم ✅</div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 14px">📍 الخطوة 1: معلومات موقعك</h2>
+    <label>اسم المتجر</label>
+    <input id="n" placeholder="مثال: متجر زين للموضة 👗" autocomplete="off">
+    <label>رابطك الالكتروني</label>
+    <input id="l" placeholder="مثال: zain" autocomplete="off">
+    <div style="font-size:12px;color:#888;margin:-8px 0 12px">رابطك رح يصير: yoursite.com/?store=zain</div>
+    <label>لون موقعك</label>
+    <div class="colors" id="cols"></div>
+    <label>رقم واتساب للطلبات</label>
+    <input id="w" placeholder="963991234567" inputmode="numeric" autocomplete="off">
+    <div id="err1" class="err"></div>
+    <button class="btn btn-main" id="nextBtn" onclick="goStep2()" style="margin-top:8px">التالي: أضف منتجاتك →</button>
+  </div>
+</div>
+
+<!-- ===== صفحة 2: المنتجات لحال ===== -->
+<div id="page2" class="hidden">
+  <div class="hero"><h1>🛍️ منتجاتك</h1><p>ضيف منتجاتك هون، فيك تضيف قد ما بدك</p></div>
+  <div class="steps">
+    <div class="step done">1 - موقعك ✅</div>
+    <div class="step active">2 - منتجاتك</div>
+    <div class="step">3 - تم ✅</div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 14px">الخطوة 2: ضيف منتجاتك</h2>
+    <label>اسم المنتج</label>
+    <input id="pn" placeholder="مثال: فستان صيفي" autocomplete="off">
+    <label>السعر بالليرة</label>
+    <input id="pp" type="number" placeholder="مثال: 150000" inputmode="numeric">
+    <button class="btn btn-dark" onclick="add()">+ أضف المنتج</button>
+    <div id="pl" style="margin-top:10px"></div>
+    <div id="emptyProd" style="text-align:center;color:#888;padding:16px;background:#fafaff;border-radius:14px;margin-top:10px">لسا ما ضفت منتجات<br>ضيف أول منتج فوق 👆</div>
+    <div id="err2" class="err"></div>
+    <div id="ok2" class="ok"></div>
+    <button class="btn btn-gray" onclick="backTo1()" style="margin-top:14px">← رجوع لتعديل الموقع</button>
+    <button class="btn btn-main" id="finishBtn" onclick="finish()" style="margin-top:10px">🚀 أنشئ متجري الآن</button>
+    <p style="text-align:center;font-size:12px;color:#888;margin:10px 0 0">اذا ما ضفت منتجات، رح نحطلك منتج تجريبي</p>
+  </div>
+</div>
+
+<!-- ===== صفحة 3: تم + نسخ الرابط ===== -->
+<div id="page3" class="hidden">
+  <div class="hero"><h1>🎉 مبروك!</h1><p>متجرك صار جاهز</p></div>
+  <div class="steps">
+    <div class="step done">1 - موقعك ✅</div>
+    <div class="step done">2 - منتجاتك ✅</div>
+    <div class="step active">3 - تم ✅</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="successIcon">🎉</div>
+    <h2 style="margin:0" id="doneName">متجرك جاهز!</h2>
+    <p style="color:#666">هاد هو رابطك الالكتروني، شاركو مع الكل</p>
+    <div class="linkBox" id="finalLink"></div>
+    <button class="btn btn-dark" onclick="copyLink()">📋 نسخ الرابط</button>
+    <button class="btn btn-green" onclick="openStore()" style="margin-top:10px">👀 شوف متجري</button>
+    <button class="btn btn-gray" onclick="shareWA()" style="margin-top:10px">💬 مشاركة واتساب</button>
+    <div id="copyMsg" class="ok">تم النسخ ✅ ابعتو لأي حدا</div>
+    <button class="btn" style="background:#f0f0ff;color:#6a00ff;margin-top:14px" onclick="location.href=location.origin+location.pathname">✨ اعمل متجر تاني</button>
+  </div>
+</div>
+
+<!-- ===== صفحة عرض المتجر للزبون ===== -->
+<div id="viewStore" class="hidden">
+  <div id="h" class="storeHead"><h2 id="vn"></h2><p>أهلاً فيك بمتجري 💜 شوف منتجاتنا</p></div>
+  <div style="padding:16px">
+    <h3 style="margin:5px 0 12px">🔥 منتجاتنا</h3>
+    <div id="vp"></div>
+    <div id="empty" class="hidden" style="text-align:center;color:#888;padding:20px">لسا ما في منتجات</div>
+    <button id="waBtn" class="btn btn-green" style="margin-top:14px">اطلب عبر واتساب 💬</button>
+    <div class="linkBox" id="vl"></div>
+    <button class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="copyStoreLink()">📋 نسخ رابط هاد المتجر</button>
+    <button class="btn" style="background:#f0f0ff;color:#6a00ff;margin-top:10px" onclick="location.href=location.origin+location.pathname">✨ اعمل متجرك انت كمان مجاناً</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBoPf30qSdQK6qPABqM9e21aBFECbdTZSc",authDomain:"matjarak-a9a55.firebaseapp.com",projectId:"matjarak-a9a55",storageBucket:"matjarak-a9a55.firebasestorage.app",messagingSenderId:"174205727290",appId:"1:174205727290:web:5e672e7ac22b0899b33b03"};
+let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){}
+let P=[], selColor='#6a00ff', storeData={}, finalSlug='', finalUrl='';
+let colors=['#6a00ff','#ff2e9a','#0a7a45','#111111','#ff7a00','#007bff','#00b8a9'];
+document.getElementById('cols').innerHTML=colors.map((c,i)=>'<div class="colorOpt '+(i==0?'sel':'')+'" style="background:'+c+'" onclick="pickColor(this,\''+c+'\')"></div>').join('');
+function pickColor(el,c){ selColor=c; document.querySelectorAll('.colorOpt').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); }
+function showErr(id,t){ let e=document.getElementById(id); e.style.display='block'; e.innerText=t; setTimeout(()=>e.style.display='none',4000); }
+
+// --- الخطوة 1 -> 2 ---
+async function goStep2(){
+  let slug=document.getElementById('l').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!slug){ showErr('err1','حط رابط لمتجرك، مثال: zain'); return; }
+  if(slug.length<3){ showErr('err1','الرابط لازم يكون 3 حروف على الأقل'); return; }
+  if(slug.length>20){ showErr('err1','الرابط طويل، خليه أقصر'); return; }
+  if(!db){ showErr('err1','مشكلة بالاتصال، حدث الصفحة'); return; }
+  let btn=document.getElementById('nextBtn'); btn.innerText='⏳ عم أتأكد من الرابط...'; btn.disabled=true;
+  try{
+    let d=await db.collection('stores').doc(slug).get();
+    if(d.exists){ showErr('err1','هاد الرابط محجوز! جرب واحد تاني'); btn.innerText='التالي: أضف منتجاتك →'; btn.disabled=false; return; }
+    storeData={name:document.getElementById('n').value.trim()||'متجر زين', slug:slug, color:selColor, whatsapp:document.getElementById('w').value.trim().replace(/[^0-9]/g,'')||''};
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('page2').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }catch(e){ showErr('err1','خطأ: تأكد انك عملت Create database + Publish للـ Rules'); }
+  btn.innerText='التالي: أضف منتجاتك →'; btn.disabled=false;
+}
+function backTo1(){ document.getElementById('page2').classList.add('hidden'); document.getElementById('page1').classList.remove('hidden'); window.scrollTo(0,0); }
+
+// --- الخطوة 2: المنتجات ---
+function add(){
+  let n=document.getElementById('pn').value.trim();
+  let p=document.getElementById('pp').value.trim();
+  if(!n){ showErr('err2','حط اسم المنتج'); return; }
+  if(!p || Number(p)<=0){ showErr('err2','حط سعر صحيح'); return; }
+  P.push({n:n,p:p});
+  renderP();
+  document.getElementById('pn').value=''; document.getElementById('pp').value='';
+  let ok=document.getElementById('ok2'); ok.style.display='block'; ok.innerText='تمت الإضافة ✅'; setTimeout(()=>ok.style.display='none',2000);
+}
+function renderP(){
+  document.getElementById('emptyProd').style.display = P.length==0 ? 'block' : 'none';
+  document.getElementById('pl').innerHTML=P.map((x,i)=>'<div class="prodCard"><span>🛍️ '+x.n+'</span><span><b>'+x.p+' ل.س</b> <button onclick="delP('+i+')">✕</button></span></div>').join('');
+}
+function delP(i){ P.splice(i,1); renderP(); }
+
+// --- الخطوة 3: انشاء نهائي ---
+async function finish(){
+  let btn=document.getElementById('finishBtn');
+  if(P.length==0){ P=[{n:'فستان صيفي',p:'150000'}]; }
+  btn.innerText='⏳ عم أنشئ متجرك...'; btn.disabled=true;
+  try{
+    await db.collection('stores').doc(storeData.slug).set({name:storeData.name,color:storeData.color,whatsapp:storeData.whatsapp,prods:P,createdAt:new Date().toISOString()});
+    finalSlug=storeData.slug;
+    finalUrl=location.origin+location.pathname+'?store='+finalSlug;
+    document.getElementById('page2').classList.add('hidden');
+    document.getElementById('page3').classList.remove('hidden');
+    document.getElementById('doneName').innerText='متجر '+storeData.name+' جاهز! 🎉';
+    document.getElementById('finalLink').innerText=finalUrl;
+    window.scrollTo(0,0);
+  }catch(e){ showErr('err2','صار خطأ: تأكد من Rules'); btn.innerText='🚀 أنشئ متجري الآن'; btn.disabled=false; }
+}
+
+// --- نسخ الرابط ---
+async function copyLink(){
+  try{ await navigator.clipboard.writeText(finalUrl); }
+  catch(e){
+    let ta=document.createElement('textarea'); ta.value=finalUrl; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  document.getElementById('copyMsg').style.display='block';
+  setTimeout(()=>document.getElementById('copyMsg').style.display='none',3000);
+}
+function openStore(){ location.href=finalUrl; }
+function shareWA(){ window.open('https://wa.me/?text='+encodeURIComponent('شوف متجري الجديد 💜 '+finalUrl),'_blank'); }
+function copyStoreLink(){
+  let url=location.href;
+  navigator.clipboard.writeText(url).then(()=>alert('تم نسخ الرابط ✅')).catch(()=>alert(url));
+}
+
+// --- عرض متجر الزبون ---
+async function load(){
+  let slug=new URLSearchParams(location.search).get('store');
+  if(!slug) return;
+  try{
+    let doc=await db.collection('stores').doc(slug).get();
+    if(!doc.exists){ alert('هاد المتجر مو موجود'); location.href=location.origin+location.pathname; return; }
+    let d=doc.data();
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('viewStore').classList.remove('hidden');
+    document.getElementById('h').style.background='linear-gradient(135deg,'+(d.color||'#6a00ff')+',#ff2e9a)';
+    document.getElementById('vn').innerText=d.name||'متجري';
+    let prods=d.prods||[];
+    if(prods.length==0) document.getElementById('empty').classList.remove('hidden');
+    document.getElementById('vp').innerHTML=prods.map(x=>'<div class="prodBig"><span>🛍️ '+x.n+'</span><span class="price">'+x.p+' ل.س</span></div>').join('');
+    document.getElementById('vl').innerText='رابط هاد المتجر:\n'+location.href;
+    document.getElementById('waBtn').onclick=function(){ if(d.whatsapp){ window.open('https://wa.me/'+d.whatsapp,'_blank'); } else { alert('صاحب المتجر ما حط واتساب'); } };
+  }catch(e){ alert('ما قدرت افتح المتجر'); }
+}
+document.addEventListener('contextmenu',e=>{ if(e.target.tagName!=='INPUT') e.preventDefault(); });
+load();
+</script>
+</body>
+</html>
