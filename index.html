@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>متجرك | اعمل متجرك مجاناً</title>
+<style>
+/* منع النسخ والبحث والتعليق - متل التطبيقات */
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+input,select{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+body{margin:0;background:#f5f5f5;color:#111;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+.top{background:#6a00ff;color:#fff;padding:24px 15px;text-align:center;border-radius:0 0 20px 20px}
+.top h2{margin:0;font-size:28px}.top p{margin:8px 0 0;opacity:.9}
+.card{background:#fff;margin:15px;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+input:focus{border-color:#6a00ff}
+button{width:100%;padding:13px;background:#6a00ff;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}
+.prod{display:flex;justify-content:space-between;align-items:center;background:#f9f9f9;padding:11px 12px;border-radius:10px;margin:6px 0}
+.head{padding:26px 15px;color:#fff;text-align:center}
+.head h2{margin:0}.head p{margin:6px 0 0;opacity:.9}
+.hidden{display:none}
+.link{background:#e9e0ff;padding:12px;border-radius:10px;text-align:center;word-break:break-all;margin-top:12px;font-size:13px;line-height:1.6;user-select:text;-webkit-user-select:text}
+.small{font-size:13px;color:#666;text-align:center;margin-top:10px}
+.err{background:#ffe8e8;color:#c00;padding:10px;border-radius:10px;text-align:center;margin-top:10px;display:none}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div id="a">
+  <div class="top"><h2>متجرك ✨</h2><p>اعمل متجرك الخاص مجاناً، رابطك لحالك</p></div>
+  <div class="card">
+    <input id="n" placeholder="اسم المتجر - مثال: متجر زين" autocomplete="off">
+    <input id="l" placeholder="رابطك - مثال: zain" autocomplete="off">
+    <select id="c">
+      <option value="#6a00ff">بنفسجي 💜</option>
+      <option value="#0a7a45">أخضر 💚</option>
+      <option value="#111111">أسود 🖤</option>
+      <option value="#c2185b">زهري 🩷</option>
+    </select>
+    <input id="w" placeholder="رقم واتساب - مثال: 963991234567" inputmode="numeric" autocomplete="off">
+    <hr style="border:none;border-top:1px solid #eee;margin:12px 0">
+    <input id="pn" placeholder="اسم المنتج - مثال: كنزة" autocomplete="off">
+    <input id="pp" type="number" placeholder="السعر - مثال: 150000" inputmode="numeric">
+    <button onclick="add()" style="background:#111">+ أضف المنتج</button>
+    <div id="pl"></div>
+    <div id="err" class="err"></div>
+    <button onclick="go()" style="background:#000;margin-top:14px">🚀 أنشئ متجري</button>
+    <div class="small">بكبس الزر انت بتوافق انو متجرك يصير علني للكل</div>
+  </div>
+</div>
+
+<div id="b" class="hidden">
+  <div id="h" class="head"><h2 id="vn"></h2><p id="vd">أهلا فيك بمتجري</p></div>
+  <div class="card">
+    <h3 style="margin:0 0 10px">منتجاتنا</h3>
+    <div id="vp"></div>
+    <button id="waBtn" style="background:#25D366;margin-top:12px">اطلب عبر واتساب 💬</button>
+    <div class="link" id="vl"></div>
+    <button onclick="location.href=location.origin+location.pathname" style="background:#888;margin-top:10px">اعمل متجرك انت كمان ✨</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBoPf30qSdQK6qPABqM9e21aBFECbdTZSc",
+  authDomain: "matjarak-a9a55.firebaseapp.com",
+  projectId: "matjarak-a9a55",
+  storageBucket: "matjarak-a9a55.firebasestorage.app",
+  messagingSenderId: "174205727290",
+  appId: "1:174205727290:web:5e672e7ac22b0899b33b03"
+};
+let db;
+try{ firebase.initializeApp(firebaseConfig); db = firebase.firestore(); }catch(e){ console.error(e); }
+let P = [];
+function showErr(t){ let e=document.getElementById('err'); e.style.display='block'; e.innerText=t; }
+function add(){
+  let n=document.getElementById('pn').value.trim();
+  let p=document.getElementById('pp').value.trim();
+  if(!n||!p){ showErr('حط اسم المنتج والسعر'); return; }
+  P.push({n:n,p:p});
+  document.getElementById('pl').innerHTML=P.map(x=>'<div class="prod"><span>'+x.n+'</span><b>'+x.p+' ل.س</b></div>').join('');
+  document.getElementById('pn').value=''; document.getElementById('pp').value='';
+  document.getElementById('err').style.display='none';
+}
+async function go(){
+  try{
+    let slug=document.getElementById('l').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(!slug){ showErr('حط رابط لمتجرك، مثال: zain'); return; }
+    if(slug.length<3){ showErr('الرابط لازم يكون 3 حروف على الأقل'); return; }
+    if(P.length===0){ P=[{n:'كنزة',p:'150000'}]; }
+    let docRef=db.collection('stores').doc(slug);
+    let doc=await docRef.get();
+    if(doc.exists){ showErr('هاد الرابط محجوز! اختار واحد تاني'); return; }
+    await docRef.set({name:document.getElementById('n').value.trim()||'متجر زين',color:document.getElementById('c').value,whatsapp:document.getElementById('w').value.trim()||'',prods:P,createdAt:new Date().toISOString()});
+    location.href=location.origin+location.pathname+'?store='+slug;
+  }catch(e){ console.error(e); showErr('صار خطأ: تأكد من النت و Rules'); }
+}
+async function load(){
+  let slug=new URLSearchParams(location.search).get('store');
+  if(!slug) return;
+  try{
+    let doc=await db.collection('stores').doc(slug).get();
+    if(!doc.exists){ alert('هاد المتجر مو موجود'); location.href=location.origin+location.pathname; return; }
+    let d=doc.data();
+    document.getElementById('a').classList.add('hidden');
+    document.getElementById('b').classList.remove('hidden');
+    document.getElementById('h').style.background=d.color||'#6a00ff';
+    document.getElementById('vn').innerText=d.name||'متجري';
+    document.getElementById('vp').innerHTML=(d.prods||[]).map(x=>'<div class="prod"><span>'+x.n+'</span><b>'+x.p+' ل.س</b></div>').join('');
+    document.getElementById('vl').innerText='رابط هاد المتجر:\n'+location.origin+location.pathname+'?store='+slug+'\nشاركو مع أي حدا';
+    document.getElementById('waBtn').onclick=function(){ if(d.whatsapp){ window.open('https://wa.me/'+d.whatsapp,'_blank'); } else { alert('صاحب المتجر ما حط واتساب'); } };
+  }catch(e){ console.error(e); alert('ما قدرت افتح المتجر، تأكد من النت'); }
+}
+// منع النسخ والبحث والضغطة الطويلة - بس خلي الكتابة شغالة
+document.addEventListener('contextmenu',e=>{ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA') e.preventDefault(); });
+document.addEventListener('selectstart',e=>{ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA') e.preventDefault(); });
+document.addEventListener('touchstart',function(){}, {passive:true});
+load();
+</script>
+</body>
+</html>
