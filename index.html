@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="F5xS8MwBdSMWOH_OQRtzI1HL94pNVv8bTs6iTy_VSRM" />
+<title>متجرك | أنشئ متجرك الإلكتروني مجاناً</title>
+<meta name="description" content="متجرك - أنشئ متجرك الإلكتروني مجاناً خلال دقيقة">
+<style>
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; background: #f6f5ff; color: #111; padding-bottom: 30px; }
+.hero { background: linear-gradient(135deg, #6a00ff, #ff2e9a); color: #fff; padding: 32px 16px 50px; text-align: center; border-radius: 0 0 30px 30px; }
+.hero h1 { margin: 0; font-size: 34px; }
+.card { background: #fff; margin: -24px 14px 14px; padding: 20px; border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+label { font-size: 13px; font-weight: 800; color: #444; display: block; }
+input, textarea { width: 100%; padding: 14px; margin: 6px 0 13px; border: 1.5px solid #eee; border-radius: 14px; font-size: 15px; outline: none; background: #fafaff; }
+input:focus { border-color: #6a00ff; }
+textarea { min-height: 70px; }
+.btn { width: 100%; padding: 15px; border: none; border-radius: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.btn-main { background: linear-gradient(135deg, #6a00ff, #ff2e9a); color: #fff; }
+.btn-dark { background: #111; color: #fff; }
+.btn-gray { background: #eee; color: #111; }
+.btn-red { background: #ffe8e8; color: #c00; }
+.btn-green { background: #25D366; color: #fff; }
+.wa { background: #25D366; color: #fff; }
+.hidden { display: none; }
+.err { background: #ffe8e8; color: #c00; padding: 11px; border-radius: 12px; text-align: center; margin-top: 10px; display: none; }
+.ok { background: #e9ffe9; color: #0a7a45; padding: 11px; border-radius: 12px; text-align: center; margin-top: 10px; display: none; }
+.linkBox { background: #f5f0ff; padding: 14px; border-radius: 14px; text-align: center; word-break: break-all; margin: 12px 0; border: 1.5px dashed #6a00ff; }
+.previewBox { background: #f5f0ff; border: 2px solid #6a00ff; padding: 14px; border-radius: 16px; margin: -6px 0 13px; text-align: center; }
+.colors { display: flex; gap: 9px; margin: 8px 0 14px; flex-wrap: wrap; }
+.colorOpt { width: 38px; height: 38px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; }
+.colorOpt.sel { border-color: #111; transform: scale(1.15); }
+.prodCard { background: #fff; border: 1px solid #f0e6ff; padding: 12px; border-radius: 16px; margin: 8px 0; display: flex; gap: 10px; align-items: center; }
+.prodCard img { width: 58px; height: 58px; object-fit: cover; border-radius: 12px; }
+.prodCard button { background: #ffe8e8; color: #c00; border: none; padding: 5px 9px; border-radius: 8px; font-weight: 800; }
+.storeHead { padding: 34px 18px 28px; color: #fff; text-align: center; border-radius: 0 0 30px 30px; }
+.price { background: #e9ffe9; color: #0a7a45; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 800; }
+.price.req { background: #fff3cd; color: #8a6d00; }
+.check { display: flex; align-items: center; gap: 8px; background: #fff8e1; padding: 12px; border-radius: 12px; margin: -5px 0 13px; font-weight: 700; }
+.check input { width: 20px; height: 20px; margin: 0; }
+.imgBtn { background: #f5f0ff; border: 1.5px dashed #6a00ff; color: #6a00ff; padding: 14px; border-radius: 14px; text-align: center; cursor: pointer; font-weight: 800; margin: 6px 0 13px; }
+.imgBtn img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 12px; display: none; margin-top: 8px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
+.modal.open { display: flex; }
+.modalBox { background: #fff; width: 100%; max-width: 520px; border-radius: 26px 26px 0 0; padding: 20px; max-height: 85vh; overflow: auto; }
+.modalBox img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gridCard { background: #fff; border-radius: 16px; overflow: hidden; cursor: pointer; }
+.gridCard img { width: 100%; height: 110px; object-fit: cover; background: #f5f0ff; }
+.gridCard .p { padding: 10px; }
+.searchBox { background: #fff; border: 1.5px solid #eee; border-radius: 14px; padding: 12px 14px; display: flex; gap: 8px; align-items: center; margin: 6px 0 13px; }
+.searchBox input { border: none; outline: none; padding: 0; margin: 0; background: transparent; }
+</style>
+</head>
+<body>
+<div id="page-create">
+<div class="hero"><h1>متجرك</h1><p>أنشئ متجرك الإلكتروني مجاناً خلال دقيقة - اعرض منتجاتك وبيع عبر واتساب</p></div>
+<div style="display:flex; gap:8px; justify-content:center; margin:14px;"><div style="flex:1; max-width:110px; background:#6a00ff; color:#fff; padding:8px; border-radius:12px; text-align:center; font-weight:800; font-size:12px;">1 - المتجر</div><div style="flex:1; max-width:110px; background:#fff; padding:8px; border-radius:12px; text-align:center; font-size:12px;">2 - المنتجات</div><div style="flex:1; max-width:110px; background:#fff; padding:8px; border-radius:12px; text-align:center; font-size:12px;">3 - الرابط</div></div>
+<div class="card">
+<label>اسم المتجر</label><input id="n" placeholder="مثال: متجر الزين" autocomplete="off">
+<label>رابط متجرك الخاص - حروف إنجليزية فقط</label><input id="l" placeholder="مثال: marjarzain" autocomplete="off">
+<div class="previewBox"><div style="font-size:13px; color:#555;">سيصبح رابط متجرك هو:</div><b id="previewSlug" style="color:#6a00ff; word-break:break-all;">اكتب الرابط بالأعلى</b><div style="background:#fff; padding:10px; border-radius:12px; margin-top:10px;"><b id="previewName">متجرك</b><br><small id="previewCount" style="color:#888;">هنا يظهر شكل متجرك</small></div></div>
+<label>لون متجرك</label><div class="colors" id="cols"></div>
+<label>رقم واتساب لاستقبال الطلبات - كل رقم ينشئ متجراً واحداً فقط</label><input id="w" placeholder="مثال: 963934848767" inputmode="numeric" autocomplete="off">
+<div id="err1" class="err"></div><button class="btn btn-main" onclick="goStep2()">التالي - إضافة المنتجات</button>
+</div>
+<div style="margin:0 14px; background:#fff; padding:16px; border-radius:20px;"><h2 style="margin:0 0 12px; font-size:18px;">المتاجر التي تم إنشاؤها لدينا</h2><div class="searchBox">بحث <input id="searchHome" placeholder="ابحث عن متجر..." oninput="filterStores()"></div><div id="storesList" style="text-align:center; color:#888;">جارٍ تحميل المتاجر...</div><button class="btn btn-gray" onclick="loadStores()" style="margin-top:10px;">تحديث قائمة المتاجر</button></div>
+<div style="margin:14px; background:#fff; padding:16px; border-radius:20px;"><h3 style="margin:0 0 10px;">هل تريد حذف متجرك؟</h3><input id="delPhone" placeholder="أدخل رقم الواتساب الخاص بالمتجر" inputmode="numeric"><button class="btn btn-red" onclick="deleteByPhone()">حذف متجري</button></div>
+</div>
+
+<div id="page-products" class="hidden">
+<div class="hero"><h1>منتجاتك</h1><p>الخطوة الثانية: أضف منتجات متجرك</p></div>
+<div class="card">
+<label>اسم المنتج</label><input id="pn" placeholder="اسم المنتج">
+<label>وصف المنتج</label><textarea id="pd" placeholder="اكتب وصف المنتج هنا..."></textarea>
+<label>صورة المنتج</label><div class="imgBtn" onclick="document.getElementById('pimg').click()">اختر صورة من الاستوديو<img id="previewImg"></div><input type="file" id="pimg" accept="image/*" class="hidden">
+<label>السعر بالليرة السورية</label><input id="pp" type="number" placeholder="السعر" inputmode="numeric">
+<label class="check"><input type="checkbox" id="priceReq" onchange="togglePrice()"> السعر عند الطلب</label>
+<button class="btn btn-dark" onclick="add()">إضافة المنتج</button>
+<div id="pl"></div><div id="err2" class="err"></div><div id="ok2" class="ok"></div>
+<button class="btn btn-main" id="finishBtn" onclick="finish()" style="margin-top:16px;">إنشاء الموقع الإلكتروني</button>
+<button class="btn btn-gray" onclick="backToCreate()" style="margin-top:8px;">عودة</button>
+</div>
+</div>
+
+<div id="page-success" class="hidden">
+<div class="hero"><h1>مبروك! تم الإنشاء</h1><p>أصبح موقعك الإلكتروني جاهزاً</p></div>
+<div class="card" style="text-align:center;">
+<div style="font-size:60px;">تم</div><h2 style="margin:0;" id="successName">متجرك</h2><p style="color:#666;">تم إنشاء موقعك الإلكتروني بنجاح</p>
+<div class="linkBox" id="finalLink"></div>
+<button class="btn btn-dark" id="copyBtn" onclick="copyLink()">نسخ الرابط</button>
+<button class="btn btn-green" onclick="shareWhats()" style="margin-top:10px;">مشاركة الرابط</button>
+<button class="btn btn-dark" onclick="window.open('https://wa.me/963934845767?text='+encodeURIComponent('مرحباً، أريد تحويل موقعي إلى تطبيق'),'_blank')" style="margin-top:10px;">لجعل الموقع الإلكتروني تطبيقاً - التواصل مع 963934845767</button>
+<button class="btn wa" onclick="openMyStore()" style="margin-top:10px;">عرض متجري</button>
+<hr style="margin:18px 0; border:none; border-top:1px dashed #ddd;">
+<h3 style="margin:0 0 10px;">إضافة منتجات جديدة</h3>
+<label style="text-align:right;">اسم المنتج</label><input id="pn2" placeholder="اسم المنتج الجديد">
+<label style="text-align:right;">السعر بالليرة السورية</label><input id="pp2" type="number" placeholder="السعر" inputmode="numeric">
+<button class="btn btn-dark" onclick="addMoreProduct()">إضافة المنتج إلى متجري</button>
+<div id="okMore" class="ok"></div>
+</div>
+</div>
+
+<div id="page-view" class="hidden">
+<div id="h" class="storeHead"><h2 id="vn"></h2><p>أهلاً بك في متجري، اضغط على أي منتج لعرض وصفه</p></div>
+<div style="padding:16px;">
+<div style="background:linear-gradient(135deg,#ffe8f5,#fff3e0); padding:14px; border-radius:16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><div><b>عروض اليوم</b><br><small>خصومات على جميع المنتجات</small></div><span style="font-size:28px;">هدية</span></div>
+<div class="searchBox">بحث <input id="searchProd" placeholder="ابحث في منتجات هذا المتجر..." oninput="filterProds()"></div>
+<h3 style="margin:5px 0 12px;">منتجاتنا</h3><div id="vp"></div><div id="gridView" class="grid"></div>
+<button id="waBtn" class="btn wa" style="margin-top:14px;">الطلب عبر واتساب</button>
+<div class="linkBox" id="vl"></div>
+<button class="btn btn-dark" onclick="copyViewLink()">نسخ رابط هذا المتجر</button>
+<button class="btn btn-red" style="margin-top:10px;" onclick="deleteCurrentStore()">حذف هذا المتجر</button>
+<button class="btn" style="background:#eee; color:#111; margin-top:10px;" onclick="location.href=location.origin+location.pathname">أنشئ متجرك أنت أيضاً مجاناً</button>
+</div>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="modalBox"><img id="mImg"><h2 id="mName"></h2><div id="mPrice"></div><p id="mDesc" style="color:#555; white-space:pre-wrap;"></p><button class="btn wa" id="mWa">طلب هذا المنتج عبر واتساب</button><button class="btn btn-gray" onclick="closeModal()" style="margin-top:8px;">إغلاق</button></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="main.js"></script>
+</body>
+                                                                           </html>
