@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="google-site-verification" content="F5xS8MwBdSMWOH_OQRtzI1HL94pNVv8bTs6iTy_VSRM" />
+<title>متجرك | أنشئ متجرك الإلكتروني مجاناً</title>
+<meta name="description" content="متجرك - أنشئ متجرك الإلكتروني مجاناً خلال دقيقة، اعرض منتجاتك، وبيع عبر واتساب بدون عمولة">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f6f5ff;color:#111;padding-bottom:40px}
+.hero{background:linear-gradient(135deg,#6a00ff,#ff2e9a,#ff7a00);color:#fff;padding:34px 18px 52px;text-align:center;border-radius:0 0 32px 32px}
+.hero h1{margin:0;font-size:34px}.hero p{opacity:.95;margin:8px 0 0}
+.steps{display:flex;gap:8px;justify-content:center;margin:14px}
+.step{flex:1;max-width:110px;background:#fff;padding:8px 4px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.06);color:#999;text-align:center}
+.step.on{background:#6a00ff;color:#fff}
+.card{background:#fff;margin:-26px 14px 14px;padding:22px;border-radius:24px;box-shadow:0 12px 35px rgba(106,0,255,.14)}
+label{font-size:13px;font-weight:800;color:#444;display:block}
+input,textarea{width:100%;padding:14px;margin:6px 0 13px;border:1.5px solid #eee;border-radius:14px;font-size:15px;outline:none;background:#fafaff}
+input:focus{border-color:#6a00ff;background:#fff}
+textarea{min-height:70px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+.btn-main{background:linear-gradient(135deg,#6a00ff,#ff2e9a);color:#fff}
+.btn-dark{background:#111;color:#fff}.btn-gray{background:#eee;color:#111}.btn-red{background:#ffe8e8;color:#c00}
+.btn-green{background:#25D366;color:#fff}.btn-app{background:#111;color:#fff}
+.colors{display:flex;gap:9px;margin:8px 0 14px;flex-wrap:wrap}
+.colorOpt{width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.colorOpt.sel{border-color:#111;transform:scale(1.18)}
+.prodCard{background:#fff;border:1px solid #f0e6ff;padding:12px;border-radius:16px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.prodCard img{width:58px;height:58px;object-fit:cover;border-radius:12px}
+.prodCard button{background:#ffe8e8;color:#c00;border:none;padding:5px 9px;border-radius:8px;font-weight:800}
+.storeHead{padding:34px 18px 28px;color:#fff;text-align:center;border-radius:0 0 32px 32px}
+.storeHead h2{margin:0;font-size:31px}
+.price{background:#e9ffe9;color:#0a7a45;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:800}
+.price.req{background:#fff3cd;color:#8a6d00}
+.wa{background:#25D366;color:#fff}
+.hidden{display:none}
+.err{background:#ffe8e8;color:#c00;padding:11px;border-radius:12px;text-align:center;margin-top:10px;display:none;font-size:14px}
+.ok{background:#e9ffe9;color:#0a7a45;padding:11px;border-radius:12px;text-align:center;margin-top:10px;display:none;font-size:14px}
+.linkBox{background:#f5f0ff;padding:14px;border-radius:14px;text-align:center;font-size:14px;word-break:break-all;margin:12px 0;line-height:1.8;border:1.5px dashed #6a00ff}
+.copyBtn{background:#111;color:#fff}
+.check{display:flex;align-items:center;gap:8px;background:#fff8e1;padding:12px;border-radius:12px;margin:-5px 0 13px;font-size:14px;font-weight:700}
+.check input{width:20px;height:20px;margin:0}
+.imgBtn{background:#f5f0ff;border:1.5px dashed #6a00ff;color:#6a00ff;padding:14px;border-radius:14px;text-align:center;cursor:pointer;font-weight:800;margin:6px 0 13px}
+.imgBtn img{width:100%;max-height:160px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.open{display:flex}
+.modalBox{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.modalBox img{width:100%;max-height:260px;object-fit:cover;border-radius:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gridCard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer}
+.gridCard img{width:100%;height:110px;object-fit:cover;background:#f5f0ff}
+.gridCard .p{padding:10px}
+.searchBox{background:#fff;border:1.5px solid #eee;border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;margin:6px 0 13px}
+.searchBox input{border:none;outline:none;padding:0;margin:0;background:transparent}
+.previewBox{background:#f5f0ff;border:2px solid #6a00ff;padding:14px;border-radius:16px;margin:-8px 0 12px;text-align:center}
+</style>
+</head>
+<body>
+<!-- V99 - النسخة الجديدة -->
+<div id="page-create">
+<div class="hero"><h1>متجرك</h1><p>أنشئ متجرك الإلكتروني مجاناً خلال دقيقة - اعرض منتجاتك وبيع عبر واتساب</p><small>V99</small></div>
+<div class="steps"><div class="step on">1 - المتجر</div><div class="step">2 - المنتجات</div><div class="step">3 - الرابط</div></div>
+<div class="card">
+<label>اسم المتجر</label><input id="n" placeholder="مثال: متجر الزين" autocomplete="off">
+<label>رابط متجرك الخاص - حروف إنجليزية فقط</label><input id="l" placeholder="مثال: marjarzain" autocomplete="off">
+<div class="previewBox"><div style="font-size:13px;color:#555">سيصبح رابط متجرك هو:</div><b id="previewSlug" style="color:#6a00ff;word-break:break-all">اكتب الرابط بالأعلى</b><div id="previewStore" style="margin-top:10px;background:#fff;padding:10px;border-radius:12px"><b id="previewName">متجرك</b><br><small id="previewCount" style="color:#888">هنا يظهر شكل متجرك</small></div></div>
+<label>لون متجرك</label><div class="colors" id="cols"></div>
+<label>رقم واتساب لاستقبال الطلبات - كل رقم ينشئ متجراً واحداً فقط</label><input id="w" placeholder="مثال: 963934848767" inputmode="numeric" autocomplete="off">
+<div id="err1" class="err"></div>
+<button class="btn btn-main" onclick="goStep2()">التالي - إضافة المنتجات</button>
+</div>
+<div style="margin:0 14px;background:#fff;padding:16px;border-radius:20px">
+<h2 style="margin:0 0 12px;font-size:18px">المتاجر التي تم إنشاؤها لدينا</h2>
+<div class="searchBox">بحث <input id="searchHome" placeholder="ابحث عن متجر..." oninput="filterStores()"></div>
+<div id="storesList" style="font-size:14px;color:#888;text-align:center">جارٍ تحميل المتاجر...</div>
+<button class="btn btn-gray" onclick="loadStores()" style="margin-top:10px">تحديث قائمة المتاجر</button>
+</div>
+<div style="margin:14px;background:#fff;padding:16px;border-radius:20px">
+<h3 style="margin:0 0 10px">هل تريد حذف متجرك؟</h3>
+<input id="delPhone" placeholder="أدخل رقم الواتساب الخاص بالمتجر" inputmode="numeric">
+<button class="btn btn-red" onclick="deleteByPhone()">حذف متجري</button>
+</div>
+</div>
+<div id="page-products" class="hidden">
+<div class="hero"><h1>منتجاتك</h1><p>الخطوة الثانية: أضف منتجات متجرك</p></div>
+<div class="steps"><div class="step">1 - المتجر</div><div class="step on">2 - المنتجات</div><div class="step">3 - الرابط</div></div>
+<div class="card">
+<label>اسم المنتج</label><input id="pn" placeholder="اسم المنتج">
+<label>وصف المنتج</label><textarea id="pd" placeholder="اكتب وصف المنتج هنا..."></textarea>
+<label>صورة المنتج</label><div class="imgBtn" onclick="document.getElementById('pimg').click()">اختر صورة من الاستوديو<img id="previewImg"></div><input type="file" id="pimg" accept="image/*" class="hidden">
+<label>السعر بالليرة السورية</label><input id="pp" type="number" placeholder="السعر" inputmode="numeric">
+<label class="check"><input type="checkbox" id="priceReq" onchange="togglePrice()"> السعر عند الطلب</label>
+<button class="btn btn-dark" onclick="add()">إضافة المنتج</button>
+<div id="pl"></div><div id="err2" class="err"></div><div id="ok2" class="ok"></div>
+<!-- هذا هو الزر يلي طلبتو - تحت إضافة المنتجات -->
+<button class="btn btn-main" id="finishBtn" onclick="finish()" style="margin-top:16px">إنشاء الموقع الإلكتروني</button>
+<button class="btn btn-gray" onclick="backToCreate()" style="margin-top:8px">عودة</button>
+</div>
+</div>
+<div id="page-success" class="hidden">
+<div class="hero"><h1>مبروك! تم الإنشاء</h1><p>أصبح موقعك الإلكتروني جاهزاً</p></div>
+<div class="card" style="text-align:center">
+<div style="font-size:60px">تم</div><h2 style="margin:0" id="successName">متجرك</h2><p style="color:#666">تم إنشاء موقعك الإلكتروني بنجاح</p>
+<div class="linkBox" id="finalLink"></div>
+<button class="btn copyBtn" id="copyBtn" onclick="copyLink()">نسخ الرابط</button>
+<button class="btn btn-green" onclick="shareWhats()" style="margin-top:10px">مشاركة الرابط</button>
+<button class="btn btn-app" onclick="window.open('https://wa.me/963934845767?text='+encodeURIComponent('مرحباً، أريد تحويل موقعي إلى تطبيق'),'_blank')" style="margin-top:10px">لجعل الموقع الإلكتروني تطبيقاً - التواصل مع 963934845767</button>
+<button class="btn wa" onclick="openMyStore()" style="margin-top:10px">عرض متجري</button>
+<hr style="margin:18px 0;border:none;border-top:1px dashed #ddd">
+<h3 style="margin:0 0 10px">إضافة منتجات جديدة</h3>
+<label style="text-align:right">اسم المنتج</label><input id="pn2" placeholder="اسم المنتج الجديد">
+<label style="text-align:right">السعر بالليرة السورية</label><input id="pp2" type="number" placeholder="السعر" inputmode="numeric">
+<button class="btn btn-dark" onclick="addMoreProduct()">إضافة المنتج إلى متجري</button>
+<div id="okMore" class="ok"></div>
+</div>
+</div>
+<div id="page-view" class="hidden">
+<div id="h" class="storeHead"><h2 id="vn"></h2><p>أهلاً بك في متجري، اضغط على أي منتج لعرض وصفه</p></div>
+<div style="padding:16px">
+<div class="searchBox">بحث <input id="searchProd" placeholder="ابحث في منتجات هذا المتجر..." oninput="filterProds()"></div>
+<h3 style="margin:5px 0 12px">منتجاتنا</h3>
+<div id="vp"></div><div id="gridView" class="grid"></div>
+<button id="waBtn" class="btn wa" style="margin-top:14px">الطلب عبر واتساب</button>
+<div class="linkBox" id="vl"></div>
+<button class="btn copyBtn" onclick="copyViewLink()">نسخ رابط هذا المتجر</button>
+<button class="btn btn-red" style="margin-top:10px" onclick="deleteCurrentStore()">حذف هذا المتجر</button>
+<button class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="location.href=location.origin+location.pathname">أنشئ متجرك أنت أيضاً مجاناً</button>
+</div>
+</div>
+<div id="modal" class="modal" onclick="if(event.target==this) closeModal()"><div class="modalBox"><img id="mImg"><h2 id="mName" style="margin:14px 0 6px"></h2><div id="mPrice" style="margin-bottom:10px"></div><p id="mDesc" style="color:#555;line-height:1.7;white-space:pre-wrap"></p><button class="btn wa" id="mWa">طلب هذا المنتج عبر واتساب</button><button class="btn btn-gray" onclick="closeModal()" style="margin-top:8px">إغلاق</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBoPf30qSdQK6qPABqM9e21aBFECbdTZSc",authDomain:"matjarak-a9a55.firebaseapp.com",projectId:"matjarak-a9a55",storageBucket:"matjarak-a9a55.firebasestorage.app",messagingSenderId:"174205727290",appId:"1:174205727290:web:5e672e7ac22b0899b33b03"};
+let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.firestore(); }catch(e){}
+let P=[], selColor='#6a00ff', mySlug='', myLink='', tempImg='', currentProds=[], currentWa='', allStores=[], currentSlug='', myPhone='';
+let colors=['#6a00ff','#ff2e9a','#0a7a45','#111111','#ff7a00','#007bff','#00b8a9'];
+document.getElementById('cols').innerHTML=colors.map((c,i)=>'<div class="colorOpt '+(i==0?'sel':'')+'" style="background:'+c+'" onclick="pickColor(this,\''+c+'\')"></div>').join('');
+function pickColor(el,c){ selColor=c; document.querySelectorAll('.colorOpt').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); updatePreview(); }
+function showErr(id,t){ let e=document.getElementById(id); e.style.display='block'; e.innerText=t; setTimeout(()=>e.style.display='none',6000); }
+function cleanSlug(s){ return (s||'').trim().toLowerCase().replace(/[^a-z0-9]/g,''); }
+function fixSlug(){ let inp=document.getElementById('l'); inp.value=cleanSlug(inp.value); updatePreview(); }
+function updatePreview(){
+  let inp=document.getElementById('l'); if(!inp) return;
+  let s=cleanSlug(inp.value);
+  let nameEl=document.getElementById('n'); let name=nameEl? (nameEl.value.trim()||'متجرك') : 'متجرك';
+  let el=document.getElementById('previewSlug'); if(el){ if(!s) el.innerText='اكتب الرابط بالأعلى'; else el.innerText=location.origin+location.pathname+'?store='+s; }
+  let pn=document.getElementById('previewName'); if(pn) pn.innerText=name;
+  let pc=document.getElementById('previewCount'); if(pc) pc.innerText='الرابط: '+(s||'...')+' - المنتجات: '+P.length;
+}
+function show(id){ ['page-create','page-products','page-success','page-view'].forEach(p=>document.getElementById(p).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo(0,0); }
+function togglePrice(){ let c=document.getElementById('priceReq').checked; document.getElementById('pp').disabled=c; if(c) document.getElementById('pp').value=''; }
+function compressImage(dataUrl,cb){ let img=new Image(); img.onload=function(){ let c=document.createElement('canvas'); let max=800; let w=img.width,h=img.height; if(w>max){ h=h*max/w; w=max; } c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.7)); }; img.src=dataUrl; }
+document.getElementById('pimg').addEventListener('change',function(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ compressImage(ev.target.result,function(small){ tempImg=small; let im=document.getElementById('previewImg'); im.src=small; im.style.display='block'; }); }; r.readAsDataURL(f); });
+function goStep2(){ let slug=cleanSlug(document.getElementById('l').value); document.getElementById('l').value=slug; updatePreview(); let phone=document.getElementById('w').value.trim().replace(/[^0-9]/g,''); if(!slug){ showErr('err1','يرجى إدخال رابط لمتجرك بالحروف الإنجليزية'); return; } if(slug.length<3){ showErr('err1','يجب أن يكون الرابط 3 أحرف على الأقل'); return; } if(!phone||phone.length<9){ showErr('err1','يرجى إدخال رقم واتساب صحيح'); return; } mySlug=slug; myPhone=phone; show('page-products'); }
+function backToCreate(){ show('page-create'); }
+function add(){ let n=document.getElementById('pn').value.trim(), d=document.getElementById('pd').value.trim(), p=document.getElementById('pp').value.trim(), isReq=document.getElementById('priceReq').checked; if(!n){ showErr('err2','يرجى إدخال اسم المنتج'); return; } if(!isReq && (!p||Number(p)<=0)){ showErr('err2','يرجى إدخال سعر صحيح'); return; } P.push({n:n,desc:d,img:tempImg||'',p:isReq?'':p,isReq:isReq}); renderP(); document.getElementById('pn').value=''; document.getElementById('pd').value=''; document.getElementById('pp').value=''; document.getElementById('priceReq').checked=false; tempImg=''; document.getElementById('previewImg').style.display='none'; document.getElementById('pimg').value=''; let ok=document.getElementById('ok2'); ok.style.display='block'; ok.innerText='تمت إضافة المنتج بنجاح'; updatePreview(); }
+function renderP(){ document.getElementById('pl').innerHTML=P.map((x,i)=>'<div class="prodCard">'+(x.img?'<img src="'+x.img+'">':'<span>منتج</span>')+'<span style="flex:1"><b>'+x.n+'</b><br><small>'+(x.isReq?'السعر عند الطلب':x.p+' ل.س')+'</small></span><button onclick="delP('+i+')">حذف</button></div>').join(''); }
+function delP(i){ P.splice(i,1); renderP(); updatePreview(); }
+function copyText(txt,btn){ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ if(btn) btn.innerText='تم النسخ بنجاح'; }).catch(function(){ prompt('انسخ الرابط:',txt); }); } else{ prompt('انسخ الرابط:',txt); } }
+async function finish(){ let btn=document.getElementById('finishBtn'); mySlug=cleanSlug(document.getElementById('l').value); let phone=document.getElementById('w').value.trim().replace(/[^0-9]/g,''); myPhone=phone; if(!mySlug||mySlug.length<3){ showErr('err2','الرابط غير صحيح'); return; } if(!phone||phone.length<9){ showErr('err2','يرجى إدخال رقم واتساب صحيح'); return; } if(P.length==0){ showErr('err2','أضف منتجاً واحداً على الأقل'); return; } btn.innerText='جارٍ إنشاء الموقع...'; btn.disabled=true; try{ let check=await db.collection('stores').where('whatsapp','==',phone).get(); if(!check.empty){ let oldStore=check.docs[0].id; showErr('err2','هذا الرقم أنشأ متجراً من قبل: '+oldStore); btn.innerText='إنشاء الموقع الإلكتروني'; btn.disabled=false; if(confirm('هل تريد حذف متجرك القديم '+oldStore+' وإنشاء متجر جديد؟')){ await db.collection('stores').doc(oldStore).delete(); alert('تم حذف المتجر القديم، اضغط على إنشاء مرة أخرى الآن'); } return; } let ref=db.collection('stores').doc(mySlug); let d=await ref.get(); if(d.exists){ showErr('err2','هذا الرابط محجوز'); btn.innerText='إنشاء الموقع الإلكتروني'; btn.disabled=false; return; } let storeName=document.getElementById('n').value.trim()||'متجري'; await ref.set({name:storeName,color:selColor,whatsapp:phone,prods:P,createdAt:new Date().toISOString()}); myLink=location.origin+location.pathname+'?store='+mySlug; document.getElementById('successName').innerText=storeName; document.getElementById('finalLink').innerText=myLink; show('page-success'); }catch(e){ showErr('err2','حدث خطأ: '+e.message); btn.innerText='إنشاء الموقع الإلكتروني'; btn.disabled=false; } }
+async function addMoreProduct(){ let n=document.getElementById('pn2').value.trim(), p=document.getElementById('pp2').value.trim(); if(!n){ alert('يرجى إدخال اسم المنتج'); return; } if(!p){ alert('يرجى إدخال السعر'); return; } try{ let ref=db.collection('stores').doc(mySlug); let d=await ref.get(); let prods=d.data().prods||[]; prods.push({n:n,desc:'',img:'',p:p,isReq:false}); await ref.update({prods:prods}); document.getElementById('okMore').style.display='block'; document.getElementById('okMore').innerText='تمت إضافة المنتج إلى متجرك بنجاح'; document.getElementById('pn2').value=''; document.getElementById('pp2').value=''; }catch(e){ alert('حدث خطأ: '+e.message); } }
+async function deleteByPhone(){ let phone=document.getElementById('delPhone').value.trim().replace(/[^0-9]/g,''); if(!phone){ alert('يرجى إدخال رقم الواتساب'); return; } try{ let snap=await db.collection('stores').where('whatsapp','==',phone).get(); if(snap.empty){ alert('لا يوجد متجر بهذا الرقم'); return; } let id=snap.docs[0].id; if(confirm('هل تريد حذف متجر '+id+' نهائياً؟')){ await db.collection('stores').doc(id).delete(); alert('تم حذف المتجر بنجاح'); location.reload(); } }catch(e){ alert('حدث خطأ: '+e.message); } }
+async function deleteCurrentStore(){ if(!currentSlug) return; if(confirm('هل تريد حذف هذا المتجر نهائياً؟')){ await db.collection('stores').doc(currentSlug).delete(); alert('تم الحذف بنجاح'); location.href=location.origin+location.pathname; } }
+async function copyLink(){ copyText(myLink,document.getElementById('copyBtn')); }
+function openMyStore(){ location.href=myLink; }
+function shareWhats(){ window.open('https://wa.me/?text='+encodeURIComponent('شاهد موقعي الجديد '+myLink),'_blank'); }
+function copyViewLink(){ copyText(location.href,null); alert('تم نسخ الرابط بنجاح'); }
+function openProd(i){ let x=currentProds[i]; if(!x) return; document.getElementById('mImg').src=x.img||''; document.getElementById('mImg').style.display=x.img?'block':'none'; document.getElementById('mName').innerText=x.n; document.getElementById('mPrice').innerHTML=x.isReq?'<span class="price req">السعر عند الطلب</span>':'<span class="price">'+x.p+' ل.س</span>'; document.getElementById('mDesc').innerText=x.desc||'لا يوجد وصف'; document.getElementById('mWa').onclick=function(){ if(currentWa) window.open('https://wa.me/'+currentWa+'?text='+encodeURIComponent('مرحباً، أريد طلب: '+x.n),'_blank'); }; document.getElementById('modal').classList.add('open'); }
+function closeModal(){ document.getElementById('modal').classList.r
