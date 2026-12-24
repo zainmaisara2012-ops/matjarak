@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الأدمن | متجرك</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#f5f5f5;color:#111}
+.top{background:#111;color:#fff;padding:24px 15px;text-align:center;border-radius:0 0 20px 20px}
+.top h2{margin:0;font-size:26px}.top p{margin:8px 0 0;opacity:.8}
+.card{background:#fff;margin:15px;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:13px;background:#6a00ff;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.bigCode{font-size:34px;font-weight:bold;letter-spacing:4px;background:#e9e0ff;padding:18px;border-radius:14px;margin:14px 0;text-align:center}
+.err{background:#ffe8e8;color:#c00;padding:10px;border-radius:10px;text-align:center;margin-top:10px;display:none}
+.small{font-size:13px;color:#666;text-align:center;margin-top:12px;line-height:1.8}
+.row{display:flex;justify-content:space-between;background:#f9f9f9;padding:11px 12px;border-radius:10px;margin:6px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="top"><h2>لوحة الأدمن 🔐</h2><p>أكواد تفعيل متجرك - 200 ليرة</p></div>
+
+<div class="card">
+  <input id="pass" type="password" placeholder="كلمة سر الأدمن">
+  <button onclick="genCode()">ولّد كود جديد</button>
+  <div id="newCode"></div>
+  <div id="err" class="err"></div>
+  <div class="small">كل كود بيشتغل مرة وحدة بس وبيموت<br>لا تبعت الكود الا بعد ما تتأكد انو حوّل 200 ليرة</div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 10px">آخر الأكواد</h3>
+  <div id="list">حط كلمة السر وكبس توليد، أو كبس عرض الأكواد</div>
+  <button onclick="loadCodes()" style="background:#111">عرض الأكواد</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script>
+// غيّر كلمة السر هي، وخليها نفسها بالاندكس اذا بدك
+const ADMIN_PASS = "zain2026";
+
+const firebaseConfig={apiKey:"AIzaSyBoPf30qSdQK6qPABqM9e21aBFECbdTZSc",authDomain:"matjarak-a9a55.firebaseapp.com",projectId:"matjarak-a9a55",storageBucket:"matjarak-a9a55.firebasestorage.app",messagingSenderId:"174205727290",appId:"1:174205727290:web:5e672e7ac22b0899b33b03"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+
+function checkPass(){
+  let ok=document.getElementById('pass').value===ADMIN_PASS;
+  let e=document.getElementById('err');
+  e.style.display=ok?'none':'block';
+  e.innerText='كلمة السر غلط';
+  return ok;
+}
+async function genCode(){
+  if(!checkPass())return;
+  let chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='';
+  for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  await db.collection('codes').doc(code).set({used:false,createdAt:new Date().toISOString()});
+  document.getElementById('newCode').innerHTML=
+    `<div class="bigCode">${code}</div>
+     <button onclick="navigator.clipboard.writeText('${code}');this.innerText='تم النسخ ✓'" style="background:#16a34a">نسخ الكود</button>
+     <a href="https://wa.me/?text=هاد كود تفعيل متجرك: ${code}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:8px">ابعتو واتساب</a>`;
+  loadCodes();
+}
+async function loadCodes(){
+  if(!checkPass())return;
+  let snap=await db.collection('codes').orderBy('createdAt','desc').limit(20).get();
+  if(snap.empty){document.getElementById('list').innerText='ما في أكواد لسا';return}
+  document.getElementById('list').innerHTML=snap.docs.map(d=>{
+    let x=d.data();
+    return `<div class="row"><b>${d.id}</b><span>${x.used?'❌ مستعمل'+(x.store?' - '+x.store:''):'✅ جاهز'}</span></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
